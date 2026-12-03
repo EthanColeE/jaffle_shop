@@ -1,13 +1,11 @@
 packages:
 - git: https://github.com/dbt-labs/dbt-audit-helper.git
   name: audit_helper
-  revision: |
-    014af559efd9dd1fa6551cb348fcc6d4def9a1e7
-  __unrendered__: {}
+  revision: 71817f0a7fa3df9f63adb90db0cf28f7423f720b
 - package: godatadriven/dbt_date
   name: dbt_date
   version: 0.10.0
 - package: dbt-labs/dbt_utils
   name: dbt_utils
   version: 1.1.1
-sha1_hash: dd20c07a28bff7dd8db16c5a8a3355aec8fc89a9
+sha1_hash: 6ebbd19565fc00fba436dcef3d0489f7a3ce590c

@@ -33,6 +33,24 @@ jobs:
       - name: Install dbt v2
         run: python -m pip install dbt
 
+      # Linting never connects to the warehouse, but dbt still needs a profile to load the project.
+      # This placeholder BigQuery profile matches `profile: default` in dbt_project.yml; no credentials needed.
+      - name: Create lint-only dbt profile
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml <<'EOF'
+          default:
+            target: ci
+            outputs:
+              ci:
+                type: bigquery
+                method: oauth
+                project: lint-only
+                dataset: lint_only
+                threads: 4
+                location: US
+          EOF
+
       - name: Install packages
         run: dbt deps
 

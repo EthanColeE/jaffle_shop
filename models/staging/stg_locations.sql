@@ -1,29 +1,29 @@
-with
+WITH
 
-source as (
+source AS (
 
-    select * from {{ source('ecom', 'raw_stores') }}
+  SELECT * FROM {{ source('ecom', 'raw_stores') }}
 
 ),
 
-renamed as (
+renamed AS (
 
-    select
+  SELECT
 
-        ----------  ids
-        id as location_id,
+    ----------  ids
+    source.id AS location_id,
 
-        ---------- text
-        name as location_name,
+    ---------- text
+    source.name AS location_name,
 
-        ---------- numerics
-        tax_rate,
+    ---------- numerics
+    source.tax_rate,
 
-        ---------- timestamps
-        {{ dbt.date_trunc('day', 'opened_at') }} as opened_date
+    ---------- timestamps
+    {{ dbt.date_trunc('day', 'opened_at') }} AS opened_date
 
-    from source
+  FROM source
 
 )
 
-select * from renamed
+SELECT * FROM renamed

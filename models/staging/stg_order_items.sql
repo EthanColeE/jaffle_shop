@@ -2,20 +2,20 @@ with
 
 source as (
 
-    select * from {{ source('ecom', 'raw_items') }}
+  select * from {{ source('ecom', 'raw_items') }}
 
 ),
 
 renamed as (
 
-    select
+  select
 
-        ----------  ids
-        id as order_item_id,
-        order_id,
-        sku as product_id
+    ----------  ids
+    id as order_item_id,
+    order_id,
+    sku as product_id
 
-    from source
+  from source
 
 )
 

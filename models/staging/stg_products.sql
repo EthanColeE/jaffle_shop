@@ -1,33 +1,33 @@
-with
+WITH
 
-source as (
+source AS (
 
-  select * from {{ source('ecom', 'raw_products') }}
+  SELECT * FROM {{ source('ecom', 'raw_products') }}
 
 ),
 
-renamed as (
+renamed AS (
 
-  select
+  SELECT
 
     ----------  ids
-    sku as product_id,
+    source.sku AS product_id,
 
     ---------- text
-    name as product_name,
-    type as product_type,
-    description as product_description,
+    source.name AS product_name,
+    source.type AS product_type,
+    source.description AS product_description,
 
     ---------- numerics
-    {{ cents_to_dollars('price') }} as product_price,
+    {{ cents_to_dollars('price') }} AS product_price,
 
     ---------- booleans
-    coalesce(type = 'jaffle', false) as is_food_item,
+    COALESCE(source.type = 'jaffle', FALSE) AS is_food_item,
 
-    coalesce(type = 'beverage', false) as is_drink_item
+    COALESCE(source.type = 'beverage', FALSE) AS is_drink_item
 
-  from source
+  FROM source
 
 )
 
-select * from renamed
+SELECT * FROM renamed

@@ -1,46 +1,46 @@
-with
+WITH
 
-order_items as (
+order_items AS (
 
-  select * from {{ ref('stg_order_items') }}
-
-),
-
-
-orders as (
-
-  select * from {{ ref('stg_orders') }}
+  SELECT * FROM {{ ref('stg_order_items') }}
 
 ),
 
-products as (
 
-  select * from {{ ref('stg_products') }}
+orders AS (
 
-),
-
-supplies as (
-
-  select * from {{ ref('stg_supplies') }}
+  SELECT * FROM {{ ref('stg_orders') }}
 
 ),
 
-order_supplies_summary as (
+products AS (
 
-  select
-    product_id,
-
-    sum(supply_cost) as supply_cost
-
-  from supplies
-
-  group by 1
+  SELECT * FROM {{ ref('stg_products') }}
 
 ),
 
-joined as (
+supplies AS (
 
-  select
+  SELECT * FROM {{ ref('stg_supplies') }}
+
+),
+
+order_supplies_summary AS (
+
+  SELECT
+    supplies.product_id,
+
+    SUM(supply_cost) AS supply_cost
+
+  FROM supplies
+
+  GROUP BY 1
+
+),
+
+joined AS (
+
+  SELECT
     order_items.*,
 
     orders.ordered_at,
@@ -52,15 +52,15 @@ joined as (
 
     order_supplies_summary.supply_cost
 
-  from order_items
+  FROM order_items
 
-  left join orders on order_items.order_id = orders.order_id
+  LEFT JOIN orders ON order_items.order_id = orders.order_id
 
-  left join products on order_items.product_id = products.product_id
+  LEFT JOIN products ON order_items.product_id = products.product_id
 
-  left join order_supplies_summary
-    on order_items.product_id = order_supplies_summary.product_id
+  LEFT JOIN order_supplies_summary
+    ON order_items.product_id = order_supplies_summary.product_id
 
 )
 
-select * from joined
+SELECT * FROM joined
